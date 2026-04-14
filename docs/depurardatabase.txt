@@ -1,0 +1,52 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- =========================================================
+-- 1. TABLAS QUE SE VACÍAN POR COMPLETO (Reinician en 1)
+-- =========================================================
+DELETE FROM ticket_historial;
+ALTER TABLE ticket_historial AUTO_INCREMENT = 1;
+
+DELETE FROM ticket;
+ALTER TABLE ticket AUTO_INCREMENT = 1;
+
+DELETE FROM sesiones_activas;
+ALTER TABLE sesiones_activas AUTO_INCREMENT = 1;
+
+DELETE FROM pendientes;
+ALTER TABLE pendientes AUTO_INCREMENT = 1;
+
+DELETE FROM niveles_incidencias;
+ALTER TABLE niveles_incidencias AUTO_INCREMENT = 1;
+
+-- =========================================================
+-- 2. LIMPIEZA DE USUARIOS Y DEPENDENCIAS (Conservan el ID 1)
+-- =========================================================
+-- Primero borramos los permisos y áreas extras para no dejar basura
+DELETE FROM usuario_areas WHERE id > 1;
+ALTER TABLE usuario_areas AUTO_INCREMENT = 2;
+
+-- ¡AQUÍ ESTÁ LA CLAVE! Borramos a los usuarios (excepto al ID 1) ANTES de los puestos
+DELETE FROM usuarios WHERE id > 1;
+ALTER TABLE usuarios AUTO_INCREMENT = 2;
+
+-- =========================================================
+-- 3. AHORA SÍ, LIMPIAMOS LOS CATÁLOGOS (Conservan el ID 1)
+-- =========================================================
+-- Como ya borramos a los usuarios, MySQL nos dejará borrar los puestos y sucursales
+DELETE FROM puesto WHERE id > 1;
+ALTER TABLE puesto AUTO_INCREMENT = 2;
+
+DELETE FROM sucursales WHERE id > 1;
+ALTER TABLE sucursales AUTO_INCREMENT = 2;
+
+DELETE FROM areas WHERE id > 1;
+ALTER TABLE areas AUTO_INCREMENT = 2;
+
+-- =========================================================
+-- 4. TABLAS OBSOLETAS QUE SE ELIMINAN POR COMPLETO
+-- =========================================================
+DROP TABLE IF EXISTS incidencias_cat_1;
+DROP TABLE IF EXISTS incidencias_cat_2;
+DROP TABLE IF EXISTS incidencias_cat_3;
+
+SET FOREIGN_KEY_CHECKS = 1;
